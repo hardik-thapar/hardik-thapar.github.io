@@ -1,130 +1,377 @@
 {
-  "meta": {
+  "profile": {
     "name": "Hardik Thapar",
     "role": "Software Engineer",
+    "focus": "Backend & distributed systems · Applied ML",
+    "education": "B.E. Computer Science (AI & ML), Chitkara University · Expected Aug 2028 · CGPA 9.3/10",
     "location": "Chandigarh, India",
+    "bio": "Building backend and ML systems designed for high load, graceful failure, and strict consistency.",
+    "availability": "Open to software engineering internships for Summer 2027.",
     "email": "hardikthapar1@gmail.com",
-    "resume": "assets/Hardik_Thapar_CV.pdf",
-    "updated": "2026-11-11"
+    "cv": "assets/Hardik_Thapar_CV.pdf",
+    "github": "hardik-thapar"
   },
-  "home": {
-    "wordmark": "Hardik Thapar",
-    "title": "Building backend and ML systems designed for high load, graceful failure, and strict consistency.",
-    "recognition": [
-      {
-        "label": "8× hackathon wins",
-        "url": ""
-      },
-      {
-        "label": "₹2 lakh+ in prize money",
-        "url": ""
-      },
-      {
-        "label": "Harvard ALP 2025 alumni",
-        "url": ""
-      },
-      {
-        "label": "AWS ML Scholar 2025",
-        "url": ""
-      }
-    ],
-    "cv": {
-      "label": "CV",
-      "url": "assets/Hardik_Thapar_CV.pdf"
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/hardik-thapar"
     },
-    "text": [
-      "Go, Java, PostgreSQL, Python, Docker, FastAPI, ML",
-      "prev research (software & data) @NKUST, Taiwan"
-    ]
-  },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/hardik-thapar/"
+    },
+    {
+      "label": "LeetCode",
+      "url": "https://leetcode.com/u/HARDIKTHAPAR/"
+    },
+    {
+      "label": "Codeforces",
+      "url": "https://codeforces.com/profile/htx12"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/ThaparHardik"
+    }
+  ],
+  "stats": [
+    {
+      "label": "Commits on GitHub",
+      "value": "2,000+",
+      "note": "Public, and counting",
+      "source": "github-commits"
+    },
+    {
+      "label": "Hackathon wins",
+      "value": "8",
+      "note": "₹2 lakh+ in prize money"
+    },
+    {
+      "label": "National finals",
+      "value": "2",
+      "note": "AMD AI Sprint, GSMA IMC 2025"
+    },
+    {
+      "label": "CGPA",
+      "value": "9.3",
+      "note": "B.E. CS (AI & ML)"
+    }
+  ],
   "projects": [
     {
-      "slug": "dispatch",
       "name": "Dispatch",
-      "tagline": "Fault-tolerant job queue on PostgreSQL",
       "year": "2026",
-      "stack": [
+      "description": "A background job queue built on PostgreSQL, written in Go. Workers claim jobs with FOR UPDATE SKIP LOCKED and hold them on leases renewed by heartbeats, so when a worker dies another one picks its job up. Failed jobs retry with exponential backoff and jitter, then move to a dead-letter queue that can be replayed.",
+      "result": "Workers were killed 60 times under load across 6,000 jobs. No job was lost. About 4,600 jobs/s on a laptop.",
+      "tags": [
         "Go",
         "PostgreSQL",
         "Gin",
         "Docker",
         "testcontainers-go"
       ],
-      "url": "https://github.com/hardik-thapar/dispatch"
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/hardik-thapar/dispatch"
+        },
+        {
+          "label": "Docs",
+          "url": "https://hardik-thapar.github.io/dispatch/"
+        },
+        {
+          "label": "Write-up",
+          "url": "post.html?slug=why-dispatch-uses-skip-locked"
+        }
+      ]
     },
     {
-      "slug": "vocalwell",
       "name": "VocalWell",
-      "tagline": "Voice analysis backend",
       "year": "2025",
-      "stack": [
+      "description": "A FastAPI backend that serves a pre-trained TensorFlow CNN for three-class voice classification. It accepts audio uploads, stores results in PostgreSQL and generates PDF reports. Containerised with Docker and covered by integration tests.",
+      "result": "",
+      "tags": [
         "Python",
         "FastAPI",
         "PostgreSQL",
         "TensorFlow",
-        "Docker Compose"
+        "Librosa",
+        "Docker"
       ],
-      "url": "https://github.com/hardik-thapar/vocalwell_backend"
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/hardik-thapar/vocalwell_backend"
+        }
+      ]
     },
     {
-      "slug": "dengcast",
       "name": "DengCast",
-      "tagline": "Dengue forecasting pipeline",
       "year": "2025",
-      "stack": [
+      "description": "Weekly dengue case forecasting on the DrivenData DengAI dataset. Uses lag and rolling-window features with time-ordered cross-validation, so the model never sees the future.",
+      "result": "Cross-validated MAE of 11.87 (San Juan) and 4.74 (Iquitos), against baselines of about 30 and 31.",
+      "tags": [
         "Python",
         "CatBoost",
         "scikit-learn",
         "pandas"
       ],
-      "url": "https://github.com/hardik-thapar/dengcast-dengue-forecasting"
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/hardik-thapar/dengcast-dengue-forecasting"
+        }
+      ]
     },
     {
-      "slug": "llm-scheduling",
-      "name": "LLM Scheduling Assistant",
-      "tagline": "Constraint-aware scheduling agent, built in 24 hours",
+      "name": "EEG Alzheimer's Detection",
+      "year": "2026",
+      "description": "Research at NKUST on detecting Alzheimer's from 19-channel resting-state EEG. Models are evaluated with leave-one-subject-out splits, so no subject appears in both training and test data.",
+      "result": "Epoch-level evaluation inflated accuracy by about 9.4 percentage points.",
+      "tags": [
+        "Python",
+        "EEG",
+        "Leave-one-subject-out"
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/hardik-thapar/eeg-alzheimer-detection"
+        }
+      ]
+    },
+    {
+      "name": "AI Scheduling Agent",
       "year": "2025",
-      "stack": [
+      "description": "A scheduling agent built in 24 hours for the AMD AI Sprint at IIT Bombay. Runs LLaMA 3.1 and DeepSeek-7B with vLLM on an AMD MI300 GPU.",
+      "result": "National finalist: top 150 of 4,000 teams.",
+      "tags": [
         "Python",
         "LLaMA 3.1",
         "DeepSeek-7B",
         "vLLM",
         "AMD MI300"
       ],
-      "url": "https://github.com/hardik-thapar/M_2.5_AMD-MI300-GPU_TRACK2"
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/hardik-thapar/M_2.5_AMD-MI300-GPU_TRACK2"
+        }
+      ]
     }
   ],
-  "writeups": [
+  "experience": [
     {
+      "role": "Research Intern, Software & Data Systems",
+      "org": "National Kaohsiung University of Science and Technology (NKUST), Taiwan",
+      "period": "Mar 2026 – May 2026",
+      "location": "Remote",
+      "summary": [
+        "Reviewed the literature on EEG-based Alzheimer's detection and leave-one-subject-out evaluation, under a professor's supervision.",
+        "Built Python preprocessing and feature-extraction pipelines for 19-channel resting-state EEG (OpenNeuro ds004504, 65 subjects) and ran experiments through them."
+      ]
+    }
+  ],
+  "writing": [
+    {
+      "slug": "frontier-2026-new-delhi",
+      "title": "Frontier 2026, New Delhi",
+      "date": "2026-12-06",
+      "summary": "30+ AI launches in a day, and how much of it is already running inside the company.",
+      "tags": [
+        "Frontier 2026",
+        "AI",
+        "Cars24"
+      ],
+      "file": "writing/frontier-2026.md"
+    },
+    {
+      "slug": "why-dispatch-uses-skip-locked",
       "title": "Why Dispatch uses SKIP LOCKED",
-      "url": "https://github.com/hardik-thapar/dispatch#readme"
+      "date": "2026-11-24",
+      "summary": "Three ways to let workers claim a job from a Postgres table, measured side by side: one double-claims, one waits, one skips.",
+      "tags": [
+        "PostgreSQL",
+        "Go",
+        "Distributed systems"
+      ],
+      "file": "writing/why-dispatch-uses-skip-locked.md"
+    },
+    {
+      "slug": "hackathons-are-about-the-pitch",
+      "title": "Hackathons are mostly about the pitch",
+      "date": "2026-07-12",
+      "summary": "Hundreds of teams, small odds, and what actually decides who wins.",
+      "tags": [
+        "Hackathons"
+      ],
+      "file": "writing/hackathons-are-about-the-pitch.md"
+    },
+    {
+      "slug": "110-emails-one-lab",
+      "title": "110 cold emails, 3 replies, and a leakage problem",
+      "date": "2026-06-15",
+      "summary": "How I ended up doing Alzheimer's EEG research at NKUST, and why strict evaluation cost us 9.4 points.",
+      "tags": [
+        "Research",
+        "EEG",
+        "NKUST"
+      ],
+      "file": "writing/110-emails-one-lab.md"
+    },
+    {
+      "slug": "zenodo-dengcast-preprint",
+      "title": "DENGCAST: Temporal Feature Engineering for Dengue Forecasting with Gradient Boosting",
+      "date": "2026-03-27",
+      "summary": "My first preprint. Strict temporal validation and lag features with CatBoost, 53.2% and 29.6% better than climate-only baselines.",
+      "tags": [
+        "Preprint",
+        "Time series"
+      ],
+      "url": "https://zenodo.org/records/19247423",
+      "source": "Zenodo preprint"
+    },
+    {
+      "slug": "medium-dengue-forecasting",
+      "title": "Dengue Forecasting: autoregressive time-series modeling",
+      "date": "2026-02-11",
+      "summary": "A result that looked too good, why it was data leakage, and how I rebuilt it properly.",
+      "tags": [
+        "Machine learning",
+        "Time series"
+      ],
+      "url": "https://medium.com/@hardikthapar1/dengue-forecasting-a-leap-back-to-basics-b2f3a9585c5a",
+      "source": "Medium"
+    },
+    {
+      "slug": "go-and-rust-rewrites",
+      "title": "Why everyone seems to be rewriting things in Go and Rust",
+      "date": "2026-10-26",
+      "summary": "TypeScript moving to Go, Rust in Android and the Linux kernel, and one Cloudflare outage. What I make of it.",
+      "tags": [
+        "Go",
+        "Rust",
+        "Systems"
+      ],
+      "file": "writing/go-and-rust-rewrites.md"
     }
   ],
-  "links": [
+  "recognition": [
     {
-      "label": "GitHub",
-      "handle": "hardik-thapar",
-      "url": "https://github.com/hardik-thapar"
+      "placement": "1st place",
+      "event": "Swasthathon 2025, PCI India",
+      "detail": "436 teams"
     },
     {
-      "label": "LinkedIn",
-      "handle": "in/hardik-thapar",
-      "url": "https://www.linkedin.com/in/hardik-thapar/"
+      "placement": "National finalist",
+      "event": "AMD AI Sprint, IIT Bombay",
+      "detail": "Top 150 of 4,000 teams"
     },
     {
-      "label": "LeetCode",
-      "handle": "HARDIKTHAPAR · 250+ solved",
-      "url": "https://leetcode.com/u/HARDIKTHAPAR/"
+      "placement": "National finalist",
+      "event": "GSMA Network-as-Code Hackathon, IMC 2025",
+      "detail": "Top 50 of 2,000 teams"
     },
     {
-      "label": "X",
-      "handle": "@ThaparHardik",
-      "url": "https://x.com/ThaparHardik"
+      "placement": "1st place",
+      "event": "Hackaccino 3.0, EduChain track",
+      "detail": "300+ teams"
     },
     {
-      "label": "Email",
-      "handle": "hardikthapar1@gmail.com",
-      "url": "mailto:hardikthapar1@gmail.com"
+      "placement": "1st place",
+      "event": "HackEMinds 2025",
+      "detail": "International"
+    },
+    {
+      "placement": "2nd place",
+      "event": "Code With DCG '25, DTU",
+      "detail": ""
+    },
+    {
+      "placement": "Winner",
+      "event": "GDG Hacks",
+      "detail": ""
+    },
+    {
+      "placement": "Top 5",
+      "event": "CodePi 2025",
+      "detail": "600+ entries"
+    },
+    {
+      "placement": "1st place",
+      "event": "Three events at Chitkara University",
+      "detail": ""
+    }
+  ],
+  "programs": [
+    {
+      "name": "AWS AI & ML Scholars",
+      "year": "2025"
+    },
+    {
+      "name": "McKinsey Forward Program",
+      "year": "2025–26"
+    },
+    {
+      "name": "Harvard Aspire Leaders Program",
+      "year": "2025"
+    },
+    {
+      "name": "CS50x - Harvard University"
+    },
+    {
+      "name": "Microsoft Azure AI 900"
+    },
+    {
+      "name": "Microsoft Azure AZ 900"
+    },
+    {
+      "name": "Microsoft Azure DP 900"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        "Java",
+        "Go",
+        "Python",
+        "SQL",
+        "C++"
+      ]
+    },
+    {
+      "group": "Backend & systems",
+      "items": [
+        "REST APIs",
+        "FastAPI",
+        "Gin",
+        "PostgreSQL",
+        "SQLAlchemy",
+        "Concurrency",
+        "Idempotency",
+        "Fault tolerance"
+      ]
+    },
+    {
+      "group": "Applied ML",
+      "items": [
+        "scikit-learn",
+        "CatBoost",
+        "Librosa",
+        "Time-series forecasting",
+        "Feature engineering"
+      ]
+    },
+    {
+      "group": "Infrastructure & testing",
+      "items": [
+        "Docker",
+        "Docker Compose",
+        "Git",
+        "Linux",
+        "testcontainers-go",
+        "Integration testing"
+      ]
     }
   ]
 }

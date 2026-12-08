@@ -1,55 +1,31 @@
-# hardik-thapar.github.io
+# Portfolio
 
-Personal site. Three pages on one shell: `index.html`, `projects.html`, `writeups.html`. Plain HTML, CSS and JavaScript, no build step, no dependencies.
+A static site driven by one file, `data.json`. No build step.
 
-Every word on the page comes from `data.json`. To add a project, a writeup or a link, edit that file.
+## Run it
 
-## Run locally
+    python3 serve.py          # then open http://localhost:8000
 
-The page loads `data.json` with `fetch`, so it needs an HTTP server (opening `index.html` from the file system will not work).
+## Change things
 
-```bash
-python3 -m http.server 8000
-```
+Open **http://localhost:8000/admin.html**, edit, press *Save changes*. You can add, edit, reorder and delete projects, experience, writing, recognition, skills and links.
 
-Then open http://localhost:8000.
+Writing: add a post in the admin and it appears in the Writing list with its own page at `post.html?slug=<slug>`. The Markdown is saved to `writing/<slug>.md`.
 
-## Deploy
+By hand: edit `data.json`. For a new post add an entry under `"writing"` (`slug`, `title`, `date`, `summary`, `tags`, `file`) and put the Markdown in the file it names.
 
-Push to a GitHub repository named `<username>.github.io` (or enable Pages on any repository). Nothing to build.
+## Edit and publish (the normal loop)
 
-## Files
+1. `python3 serve.py` and open `/admin.html`.
+2. Change anything. It saves automatically to `data.json` and `writing/*.md`.
+3. Press **Publish**. It commits and pushes, and GitHub Pages updates in about a minute.
 
-| Path | Purpose |
-| --- | --- |
-| `data.json` | All content. Edit this. |
-| `index.html` | Home. Shows the four newest projects and writeups with a View all link. |
-| `projects.html`, `writeups.html` | Full lists on the same shell (video, fog, wordmark, Socials). |
-| `styles.css` | All styles. Follows the Driftbar meadow-footer spec. |
-| `app.js` | Reads `data.json` and fills whichever page is open. |
-| `assets/` | CV and favicon. |
+The folder must live inside your `hardik-thapar.github.io` clone for Publish to work.
 
-## Editing content
+No computer with the project? Edit `data.json` directly on github.com (pencil icon, then Commit). The live site updates the same way.
 
-`home`
-- `title`: the bold sentence in the first column.
-- `text`: the lines under it. A string, or an array of strings for several short paragraphs.
-- `recognition`: short plain lines. `{ "label": "...", "url": "" }`; a URL makes it a link.
-- `cv`: the plain CV link at the end of the Socials row.
-- `wordmark`: the giant glass text at the bottom.
+## Publish (GitHub Pages)
 
-`projects`: `{ "name", "url", "tagline" }`. Each name links straight to its URL (usually the repository). Newest first: the home page shows the first four, the projects page shows all with the tagline under each.
+Commit and push. `admin.html`, `serve.py` and `assets/admin.js` are harmless there (saving only works locally); delete them from the repo if you prefer.
 
-`writeups`: `{ "title", "url", "note" }`. Each title links straight to the post wherever it lives (Medium, dev.to, a GitHub README). Newest first; home shows the first four. `note` (optional) appears under the title on the writeups page, for example the venue or date. An empty list shows "Coming soon".
-
-`links`: the Socials row. Icons are matched by label: GitHub, LinkedIn, LeetCode, X, Email.
-
-`meta.resume` is the CV path. Replace `assets/Hardik_Thapar_CV.pdf` to update it.
-
-`assets/og.jpg` is the 1200×630 link preview used by LinkedIn, X and Slack. Regenerate it after a visible change to the home page:
-
-```bash
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1200,630 --force-device-scale-factor=2 --virtual-time-budget=8000 --screenshot=/tmp/og@2x.png http://localhost:8000/ && sips -Z 1200 /tmp/og@2x.png --out /tmp/og.png && sips -s format jpeg -s formatOptions 88 /tmp/og.png --out assets/og.jpg
-```
-
-`profile-kit/` holds the GitHub, X and LinkedIn material. It is git-ignored and never deployed.
+The GitHub commit count on the home page is fetched live in the browser (cached 6 h). The `value` in `data.json` is the fallback.
